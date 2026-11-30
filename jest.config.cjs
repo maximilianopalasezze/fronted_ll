@@ -2,7 +2,7 @@
 module.exports = {
   testEnvironment: 'jest-fixed-jsdom',
   testEnvironmentOptions: { url: 'http://localhost:5173/semana6/', customExportConditions: ['node', 'node-addons'] },
-  transform: { '^.+\\.[jt]sx?$': 'babel-jest' },
+  transform: { '^.+\\.(mjs|cjs|js|jsx|ts|tsx)$': 'babel-jest' },
   transformIgnorePatterns: [
     '/node_modules/(?!(msw|@mswjs|@open-draft|until-async|rettime|@bundled-es-modules|headers-polyfill|strict-event-emitter|outvariant)/)'
   ],
