@@ -78,7 +78,7 @@ describe('Cliente HTTP con validación, caché y tratamiento de errores', () => 
     servidorPruebas.use(graphql.link('*/graphql').query('ObtenerOpcionesDestino',()=>HttpResponse.json({errors:[{message:'Fallo GraphQL'}]})));
     await expect(obtenerOpciones('paris',{forzar:true})).rejects.toThrow('Fallo GraphQL');
     servidorPruebas.use(graphql.link('*/graphql').query('ObtenerOpcionesDestino',()=>HttpResponse.json({data:{opcionesDestino:{vuelos:[]}}})));
-    await expect(obtenerOpciones('paris',{forzar:true})).rejects.toThrow('no se recibieron');
+    await expect(obtenerOpciones('paris',{forzar:true})).rejects.toThrow(/No se recibieron/i);
   });
   test('la ausencia de destino impide enviar una consulta', async () => {
     await expect(obtenerOpciones('')).rejects.toBeInstanceOf(ErrorViajes);
