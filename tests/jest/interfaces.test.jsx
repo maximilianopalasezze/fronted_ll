@@ -60,6 +60,20 @@ describe('Interfaz completa con React Router y React Testing Library', () => {
     expect(screen.getByText('LATAM Airlines')).toBeInTheDocument();
     expect(screen.getByText('Machu Picchu')).toBeInTheDocument();
   });
+  test('permite seleccionar vuelo y hotel, completar resumen y limpiarlo', async () => {
+    const user=userEvent.setup();
+    pantalla('/destinos/roma');
+    await screen.findByText('ITA Airways');
+    await user.click(screen.getAllByRole('button',{name:'Elegir vuelo'})[0]);
+    expect(screen.getByRole('button',{name:'Vuelo seleccionado'})).toHaveAttribute('aria-pressed','true');
+    await user.click(screen.getAllByRole('button',{name:'Elegir hotel'})[0]);
+    expect(screen.getByRole('region',{name:'Resumen de tu viaje'})).toHaveTextContent('ITA Airways');
+    expect(screen.getByRole('region',{name:'Resumen de tu viaje'})).toHaveTextContent('Roma Centro Suites');
+    expect(screen.getByText(/¡Selección completa!/)).toBeInTheDocument();
+    expect(screen.getByText(/Esta selección no crea ninguna reserva/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button',{name:'Limpiar selección'}));
+    expect(screen.queryByRole('region',{name:'Resumen de tu viaje'})).not.toBeInTheDocument();
+  });
   test('una ruta inexistente muestra pantalla 404 sin romper navegación', async () => {
     pantalla('/algo-que-no-existe');
     expect(await screen.findByRole('heading',{name:'404'})).toBeInTheDocument();
