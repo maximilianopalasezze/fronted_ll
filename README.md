@@ -1,4 +1,6 @@
-# Andes Viajes — Semana 5 · Desarrollo Frontend II (PFY2202)
+**Semana 6:** [Código](https://github.com/maximilianopalasezze/fronted_ll/tree/semana-6) · [Página publicada](https://maximilianopalasezze.github.io/fronted_ll/semana6/)
+
+# Andes Viajes — Semana 6: Jest, React Testing Library y MSW
 
 **Autor:** Maximiliano Palasezze  
 
@@ -80,4 +82,20 @@ GraphQL es **mock con MSW**, no un servidor GraphQL de producción con esquema e
 npm test
 npm run build
 ```
+
+
+## Pruebas unitarias — Semana 6
+
+Este proyecto conserva la aplicación de Semana 5 y añade **Jest**, **React Testing Library** y pruebas REST/GraphQL sobre **MSW**. `npm test` genera cobertura real y falla por debajo de 50 % en Statements, Functions o Lines. El reporte HTML queda en `coverage/lcov-report/index.html`.
+
+```bash
+npm install
+npm test
+npm run test:unit
+npm run test:legacy
+npm run build
+npm run test:browser
+```
+
+GitHub Actions ejecuta la cobertura, genera artefactos y publica esta rama en `/semana6/` sin alterar los despliegues anteriores. Consulta `docs/semana6-pruebas-navegadores.md` para las evidencias y la pauta.
 

@@ -1,0 +1,112 @@
+name: Semana 6 · Pruebas y preparación
+on:
+  push:
+    branches: [semana-5]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      # Primera actualización: al sumar MSW y Tailwind es necesario regenerar el lock.
+      - name: Instalar y sincronizar dependencias
+        run: npm install --no-audit --no-fund
+      - name: Jest + React Testing Library + MSW (umbral de cobertura >= 50%)
+        run: npm run test:coverage
+      - name: Integración heredada con node:test
+        run: npm run test:legacy
+      - name: Compilar y generar mockServiceWorker
+        run: npm run build
+      - name: Validar navegación real en Chromium (desarrollo y producción)
+        run: npm run test:browser
+      - name: Verificar recursos necesarios
+        shell: bash
+        run: |
+          test -s dist/index.html
+          test -s dist/mockServiceWorker.js
+          test -n "$(find dist/assets -name '*.js' -print -quit)"
+          echo "Semana 6 compilada con Service Worker."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semana6-cobertura-jest
+          path: |
+            coverage/lcov-report/
+            coverage/coverage-summary.json
+            coverage/lcov.info
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semana6-agencia-viajes-dist
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semana6-evidencias-chromium
+          path: output/semana6/
+          if-no-files-found: warn
+      - name: Actualizar lockfile y worker de MSW para reproducibilidad
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add package-lock.json public/mockServiceWorker.js
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Semana 6: sincronizar lockfile y Service Worker [skip ci]"
+            git push origin HEAD:semana-5
+          fi
+
+  publicar:
+    name: Publicar Andes Viajes en /semana6/
+    needs: validar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/semana-5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Actualizar solamente la carpeta semana6 en gh-pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git worktree add --detach ../gh-pages-semana6 origin/gh-pages
+          mkdir -p ../gh-pages-semana6/semana6
+          find ../gh-pages-semana6/semana6 -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+          cp -a dist/. ../gh-pages-semana6/semana6/
+          cd ../gh-pages-semana6
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- semana6
+          if git diff --cached --quiet; then
+            echo "Semana 6 ya estaba actualizada."
+          else
+            git commit -m "Publicar agencia de viajes Semana 6 en subcarpeta"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Documentar rutas
+        run: |
+          echo "Andes Viajes: https://maximilianopalasezze.github.io/fronted_ll/semana6/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Librería: https://maximilianopalasezze.github.io/fronted_ll/semana4/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Supermarket: https://maximilianopalasezze.github.io/fronted_ll/" >> "$GITHUB_STEP_SUMMARY"

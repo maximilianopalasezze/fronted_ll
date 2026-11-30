@@ -1,4 +1,4 @@
-// Verificación de interfaz Semana 5 en Chromium usando DevTools Protocol.
+// Verificación de interfaz Semana 6 en Chromium usando DevTools Protocol.
 // Sin dependencias de test adicionales. Node 20 requiere --experimental-websocket.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -50,7 +50,7 @@ class CDP {
     await this.eval('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');if(!el)throw Error("No existe control");el.click()})()');
   }
 }
-const salida=path.resolve('output/semana5');
+const salida=path.resolve('output/semana6');
 await mkdir(salida,{recursive:true});
 const tmp=await mkdtemp(path.join(tmpdir(),'viajes-chrome-'));
 let port=0;
