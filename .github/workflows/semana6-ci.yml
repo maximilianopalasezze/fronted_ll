@@ -1,7 +1,7 @@
 name: Semana 6 · Pruebas y preparación
 on:
   push:
-    branches: [semana-5]
+    branches: [semana-6]
   workflow_dispatch:
 permissions:
   contents: write
@@ -65,13 +65,13 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Semana 6: sincronizar lockfile y Service Worker [skip ci]"
-            git push origin HEAD:semana-5
+            git push origin HEAD:semana-6
           fi
 
   publicar:
     name: Publicar Andes Viajes en /semana6/
     needs: validar
-    if: github.event_name == 'push' && github.ref == 'refs/heads/semana-5'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/semana-6'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
