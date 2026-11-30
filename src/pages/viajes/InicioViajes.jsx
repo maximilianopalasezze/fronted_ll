@@ -1,3 +1,4 @@
+import { rutaPublica } from '../../utils/rutaPublica.js';
 import { Link } from 'react-router-dom';
 import { useCallback } from 'react';
 import { ArrowRight, Globe2, MapPinned, ShieldCheck, Ticket, MoveUpRight } from 'lucide-react';
@@ -28,7 +29,7 @@ export default function InicioViajes() {
         <div className="relative hidden lg:flex items-center justify-center min-w-0">
           <div className="relative w-full max-w-[560px] aspect-[1.12]">
             <img
-              src={`${import.meta.env.BASE_URL}images/hero/mundo.webp`}
+              src={rutaPublica('images/hero/mundo.webp')}
               alt="Globo terráqueo con lugares turísticos y un avión que viaja alrededor del mundo"
               width="320"
               height="254"

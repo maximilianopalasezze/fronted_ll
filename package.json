@@ -1,7 +1,7 @@
 {
   "name": "viajes-maximiliano-palasezze-pfy2202",
   "private": true,
-  "version": "5.0.0",
+  "version": "6.0.0",
   "type": "module",
   "scripts": {
     "predev": "msw init public --save",
@@ -9,8 +9,11 @@
     "prebuild": "msw init public --save",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/viajes.test.js tests/viajesHttp.test.js",
-    "test:browser": "node --experimental-websocket scripts/verificar-viajes-navegador.mjs"
+    "test": "jest --runInBand --coverage",
+    "test:browser": "node --experimental-websocket scripts/verificar-viajes-navegador.mjs",
+    "test:unit": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage",
+    "test:legacy": "node --test tests/viajes.test.js tests/viajesHttp.test.js"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -23,7 +26,17 @@
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^5.4.11",
     "tailwindcss": "^4.3.5",
-    "@tailwindcss/vite": "^4.3.5"
+    "@tailwindcss/vite": "^4.3.5",
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.25.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/user-event": "^14.6.1",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "jest-fixed-jsdom": "0.0.11"
   },
   "msw": {
     "workerDirectory": [

@@ -4,6 +4,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins:[react(), tailwindcss()],
-  // Compatible con /fronted_ll/semana5/ y HashRouter.
+  // Compatible con /fronted_ll/semana6/ y HashRouter.
   base:'./'
 });

@@ -1,3 +1,4 @@
+import { rutaPublica } from '../utils/rutaPublica.js';
 export class ErrorViajes extends Error {
   constructor(mensaje, estado = 0) { super(mensaje); this.name = 'ErrorViajes'; this.estado = estado; }
 }
@@ -51,7 +52,7 @@ async function solicitar(url, opciones = {}) {
 }
 export function obtenerDestinos({ forzar = false } = {}) {
   return conCache('destinos', async () => {
-    const datos = await solicitar(import.meta.env.BASE_URL + 'api/destinos');
+    const datos = await solicitar(rutaPublica('api/destinos'));
     if (!Array.isArray(datos) || !datos.every(d=>d?.id && d?.pais && d?.nombre && Array.isArray(d?.actividades)))
       throw new ErrorViajes('No se pudo validar la lista de destinos.');
     return datos;
@@ -60,7 +61,7 @@ export function obtenerDestinos({ forzar = false } = {}) {
 export function obtenerOpciones(destinoId, { forzar = false } = {}) {
   if (!destinoId) return Promise.reject(new ErrorViajes('Debes elegir un destino.'));
   return conCache('opciones:' + destinoId, async () => {
-    const respuesta = await solicitar(import.meta.env.BASE_URL + 'graphql', {
+    const respuesta = await solicitar(rutaPublica('graphql'), {
       method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
       body:JSON.stringify({ operationName:'ObtenerOpcionesDestino', query:CONSULTA_OPCIONES, variables:{ destinoId } })
     });

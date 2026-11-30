@@ -1,3 +1,4 @@
+import { rutaPublica } from './rutaPublica.js';
 /**
  * Recurso optimizado con las fotografías aportadas para los seis destinos.
  * Cada imagen ocupa una celda del sprite de 3 columnas × 2 filas.
@@ -14,7 +15,7 @@ const ubicaciones = Object.freeze({
 
 export function estiloFotoDestino(id) {
   return {
-    backgroundImage: `url("${import.meta.env.BASE_URL}images/destinos/andes-destinos-sprite.webp")`,
+    backgroundImage: `url("${rutaPublica('images/destinos/andes-destinos-sprite.webp')}")`,
     backgroundPosition: ubicaciones[id] || '50% 50%',
     backgroundSize: '300% 200%',
     backgroundRepeat: 'no-repeat',
