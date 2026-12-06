@@ -51,7 +51,21 @@ npm run test:e2e:open # Interfaz interactiva de Cypress (ejecutar dev aparte)
 **Nivel CL de la pauta:** 90 % de cobertura. **Mínimo instrucción Semana 7:** 60 % en Stmts, Funcs y Lines. El umbral de Jest exige 90 % en cada indicador. La medición incluye los módulos de `src` y excluye únicamente `main.jsx` y `mocks/browser.js`, cuya integración se verifica en navegador.
 
 <!-- SEMANA7_RESULTADOS_INICIO -->
-Los resultados verificables de Semana 7 se publicarán aquí automáticamente **después** de que GitHub Actions ejecute Jest, Cypress y los reportes. No se declaran porcentajes nuevos sin una medición real.
+### Resultados verificados de Semana 7
+
+| Indicador | Cobertura real | Elementos cubiertos |
+|---|---:|---:|
+| Sentencias (Stmts) | 97,34 % | 183/188 |
+| Funciones (Funcs) | 94,28 % | 66/70 |
+| Líneas (Lines) | 97,22 % | 140/144 |
+| Ramas (Branches) | 92,69 % | 165/178 |
+
+**Jest:** 33/33 pruebas aprobadas en 4 suites.
+
+**Cypress:** 6 recorridos E2E definidos y ejecutados en Chrome desde GitHub Actions.
+
+Informe completo en [GitHub Actions](https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana7-ci.yml) y en el artefacto `semana7-cobertura-jest`.
+
 <!-- SEMANA7_RESULTADOS_FIN -->
 
 El reporte con cifras se conserva en [docs/semana7-resultados.md](docs/semana7-resultados.md) y los archivos HTML/JSON completos se pueden descargar desde los artefactos de [GitHub Actions](https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana7-ci.yml).
