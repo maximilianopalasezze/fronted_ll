@@ -12,6 +12,7 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
+      parserOptions: { ecmaFeatures: { jsx: true } },
       globals: { ...globals.browser, ...globals.node, ...globals.jest,
         cy: 'readonly', Cypress: 'readonly' }
     },
@@ -23,7 +24,8 @@ export default [
       'react-hooks/exhaustive-deps': 'warn',
       'no-undef': 'error',
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^React$' }],
-      eqeqeq: ['error','always'],
+      eqeqeq: ['error','always', { null: 'ignore' }],
+      'no-empty': ['error', { allowEmptyCatch: true }],
       'no-eval': 'error'
     }
   }
