@@ -12,3 +12,7 @@ output/
 # Reportes y capturas generadas
 coverage/
 output/
+
+# Salidas Cypress
+cypress/videos/
+cypress/screenshots/

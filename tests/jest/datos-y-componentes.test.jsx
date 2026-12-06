@@ -24,7 +24,7 @@ describe('Datos de demostración y utilidades de la agencia', () => {
     expect(opcionesDeDestino('inexistente')).toBeNull();
   });
   test('rutas de imágenes usan el origen real sin confundir las rutas HashRouter', () => {
-    expect(rutaPublica('api/destinos')).toBe('http://localhost:5173/semana6/api/destinos');
+    expect(rutaPublica('api/destinos')).toBe('http://localhost:5173/semana7/api/destinos');
     expect(estiloFotoDestino('paris').backgroundPosition).toBe('0% 0%');
     expect(estiloFotoDestino('cualquier').backgroundPosition).toBe('50% 50%');
     expect(estiloFotoDestino('roma').backgroundImage).toContain('andes-destinos-sprite.webp');

@@ -1,7 +1,7 @@
 /** Jest con JSDOM compatible con fetch nativo y MSW 2. */
 module.exports = {
   testEnvironment: 'jest-fixed-jsdom',
-  testEnvironmentOptions: { url: 'http://localhost:5173/semana6/', customExportConditions: ['node', 'node-addons'] },
+  testEnvironmentOptions: { url: 'http://localhost:5173/semana7/', customExportConditions: ['node', 'node-addons'] },
   transform: { '^.+\\.(mjs|cjs|js|jsx|ts|tsx)$': 'babel-jest' },
   transformIgnorePatterns: [
     '/node_modules/(?!(msw|@mswjs|@open-draft|until-async|rettime|@bundled-es-modules|headers-polyfill|strict-event-emitter|outvariant)/)'
@@ -12,6 +12,6 @@ module.exports = {
   coverageProvider: 'babel',
   coverageReporters: ['text','text-summary','html','json-summary','lcov'],
   coverageDirectory: 'coverage',
-  coverageThreshold: { global: { statements: 50, functions: 50, lines: 50 } },
+  coverageThreshold: { global: { statements: 90, functions: 90, lines: 90 } },
   testTimeout: 16000, clearMocks: true
 };
