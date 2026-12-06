@@ -1,101 +1,103 @@
-**Semana 6:** [Código](https://github.com/maximilianopalasezze/fronted_ll/tree/semana-6) · [Página publicada](https://maximilianopalasezze.github.io/fronted_ll/semana6/)
+# Andes Viajes — Semana 7 | Calidad de componentes frontend
 
-# Andes Viajes — Semana 6: Jest, React Testing Library y MSW
+**Autor:** Maximiliano Palasezze · **Curso:** PFY2202 · **Actividad:** Garantizando la calidad en componentes frontend.
 
-**Autor:** Maximiliano Palasezze  
+**Código:** https://github.com/maximilianopalasezze/fronted_ll/tree/semana-7
 
+**Aplicación publicada:** https://maximilianopalasezze.github.io/fronted_ll/semana7/
 
-## Descripción
+**Pruebas y reportes:** https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana7-ci.yml
 
-Agencia de viajes para explorar destinos, actividades populares, vuelos y hoteles. La interfaz está hecha con **React, Vite, Tailwind CSS y React Router**. El frontend consume **REST y GraphQL simulados mediante Mock Service Worker (MSW)**.
+## Descripción de la aplicación
 
-## Cómo funciona
+Andes Viajes permite explorar seis destinos, buscar por ciudad, país o actividad, filtrar por región y consultar vuelos/hoteles de muestra. El usuario puede seleccionar un vuelo y un hotel, revisar su resumen y limpiar la selección, sin realizar reservas reales.
 
-- `GET /api/destinos`: entrega 6 destinos con país, descripción y actividades populares.
-- `POST /graphql`: consulta GraphQL `ObtenerOpcionesDestino($destinoId: ID!)` y responde únicamente vuelos/hoteles del destino seleccionado.
-- **MSW** intercepta ambas solicitudes HTTP en el navegador, en desarrollo y en publicación. Se inicializa **antes de montar React**, para que también intercepte la primera petición.
-- Las peticiones se realizan desde `src/services/viajesApi.js`, no desde los componentes de presentación.
-- Caché en memoria de 5 minutos, deduplicación y protección de respuestas atrasadas por generación.
-- Hook `useConsultaViajes` con `useReducer`, `useEffect`, carga inicial, reintentos y refresh sin ocultar datos.
-- `HashRouter` permite navegar por GitHub Pages sin servidor para reescribir rutas.
-- Las seis fotografías entregadas para los destinos se publican como un recurso WebP optimizado (sprite) en `public/images/destinos/andes-destinos-sprite.webp`. El componente `DestinoCard` y la vista de detalle muestran cada foto según el destino.
+**Tecnologías:** React 18, React Router, Vite 5, Tailwind CSS 4, MSW 2 para servicios REST y GraphQL simulados, Jest, React Testing Library, Cypress 13 y ESLint 9.
 
-### Estructura
+## Instalación
 
-```text
-src/main.jsx                       Arranque de MSW antes de montar React
-src/mocks/browser.js               setupWorker de MSW
-src/mocks/handlers.js              Handlers REST y GraphQL mock
-src/data/viajesMock.js             Datos ficticios solo para los handlers
-src/services/viajesApi.js          Cliente HTTP, consulta GraphQL y caché
-src/hooks/useConsultaViajes.js     useReducer + useEffect para estados
-src/components/viajes/            Layout, tarjetas y estados reutilizables
-src/utils/imagenesDestinos.js       Imagen y posición de cada destino en el recurso WebP
-src/pages/viajes/                 Inicio, destinos, detalle y 404
-tests/viajes.test.js               Tests de datos y reducer
-tests/viajesHttp.test.js           Tests HTTP de REST y GraphQL usando MSW
-docs/semana5-evaluacion.md         Matriz de rúbrica y guía de evidencias
-```
-
-### Instalación
-
-Necesitas Node.js 20 o superior.
-
-```powershell
-git clone --branch semana-5 --single-branch https://github.com/maximilianopalasezze/fronted_ll.git
-cd fronted_ll
-npm ci
-npm test
-npm run test:browser
-npm run dev
-```
-### Compilación
-
-```powershell
-npm run build
-npm run preview
-```
-
-El script `prebuild` genera `public/mockServiceWorker.js`, incorporado al directorio `dist`. La URL del Service Worker se basa en `import.meta.env.BASE_URL`, por lo que no depende de desplegarse en la raíz del dominio.
-
-### GraphQL
-
-La interfaz utiliza una operación nombrada en vez de descargar todos los registros:
-
-```graphql
-query ObtenerOpcionesDestino($destinoId: ID!) {
-  opcionesDestino(destinoId: $destinoId) {
-    destinoId
-    vuelos { id aerolinea salida regreso precio disponibles cupos }
-    hoteles { id nombre estrellas precioNoche disponibles habitaciones }
-  }
-}
-```
-
-Ejemplo de variables: `{"destinoId":"paris"}`.
-
-GraphQL es **mock con MSW**, no un servidor GraphQL de producción con esquema ejecutable. La solicitud sí viaja por `fetch` y aparece como POST /graphql en la pestaña Network.
-
-### Evaluación y pruebas
-
-```powershell
-npm test
-npm run build
-```
-
-
-## Pruebas unitarias — Semana 6
-
-Este proyecto conserva la aplicación de Semana 5 y añade **Jest**, **React Testing Library** y pruebas REST/GraphQL sobre **MSW**. `npm test` genera cobertura real y falla por debajo de 50 % en Statements, Functions o Lines. El reporte HTML queda en `coverage/lcov-report/index.html`.
+Requiere **Node.js 20 o superior**, navegador Google Chrome o Chromium para los tests E2E.
 
 ```bash
-npm install
-npm test
-npm run test:unit
-npm run test:legacy
-npm run build
-npm run test:browser
+git clone --branch semana-7 --single-branch https://github.com/maximilianopalasezze/fronted_ll.git
+cd fronted_ll
+npm ci
+npm run dev
 ```
 
-GitHub Actions ejecuta la cobertura, genera artefactos y publica esta rama en `/semana6/` sin alterar los despliegues anteriores. Consulta `docs/semana6-pruebas-navegadores.md` para las evidencias y la pauta.
+Para trabajar con un repositorio ya clonado:
 
+```bash
+git fetch origin
+git switch --track origin/semana-7
+npm ci
+```
+
+Si la rama local ya existe, usa `git switch semana-7` y `git pull --ff-only origin semana-7`.
+
+## Pruebas: pasos de ejecución
+
+```bash
+npm run lint:ci       # ESLint: errores de JS, variables y reglas React
+npm test              # Jest + React Testing Library + MSW con cobertura
+npm run test:legacy   # Integraciones heredadas
+npm run build         # Compila React y MSW
+npm run test:e2e:ci   # Inicia Vite y ejecuta Cypress automáticamente en Chrome
+npm run test:e2e:open # Interfaz interactiva de Cypress (ejecutar dev aparte)
+```
+
+### Cobertura y evidencia visible para el docente
+
+**Nivel CL de la pauta:** 90 % de cobertura. **Mínimo instrucción Semana 7:** 60 % en Stmts, Funcs y Lines. El umbral de Jest exige 90 % en cada indicador. La medición incluye los módulos de `src` y excluye únicamente `main.jsx` y `mocks/browser.js`, cuya integración se verifica en navegador.
+
+<!-- SEMANA7_RESULTADOS_INICIO -->
+Los resultados verificables de Semana 7 se publicarán aquí automáticamente **después** de que GitHub Actions ejecute Jest, Cypress y los reportes. No se declaran porcentajes nuevos sin una medición real.
+<!-- SEMANA7_RESULTADOS_FIN -->
+
+El reporte con cifras se conserva en [docs/semana7-resultados.md](docs/semana7-resultados.md) y los archivos HTML/JSON completos se pueden descargar desde los artefactos de [GitHub Actions](https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana7-ci.yml).
+
+### Seis escenarios E2E automatizados con Cypress
+
+| # | Caso | Qué se comprueba |
+|---|---|---|
+| 1 | Inicio y catálogo | Renderizado, tres destinos destacados, navegar al catálogo |
+| 2 | Búsqueda y región | Filtro sin tildes, combinación de filtros y estado vacío |
+| 3 | Elección de viaje | Detalle Roma, vuelo, hotel, resumen y limpieza |
+| 4 | Datos dinámicos | Acceso directo a Cusco, refresco REST/GraphQL sin ocultar datos |
+| 5 | Responsive | Menú de móvil (375×812), destinos y ancho de pantalla |
+| 6 | Ruta incorrecta | Página 404 y retorno al inicio sin recarga |
+
+Los seis casos viven en [cypress/e2e/andes-viajes.cy.js](cypress/e2e/andes-viajes.cy.js). Se ejecutan en navegador real con MSW, no con respuestas manuales de Cypress. Los vídeos y capturas están disponibles en el artefacto `semana7-evidencias-cypress` de Actions.
+
+### Servicios simulados
+
+- REST: `GET /api/destinos`, devuelve catálogo de seis destinos.
+- GraphQL: `POST /graphql`, operación `ObtenerOpcionesDestino`, devuelve vuelos y hoteles únicamente para el destino indicado.
+- En desarrollo y GitHub Pages, `src/main.jsx` inicia MSW antes de montar React.
+- Los servicios viven en `src/services/viajesApi.js` y su hook reutilizable usa `useReducer` para estados de carga, error y reintento.
+
+## Estructura del proyecto
+
+```text
+src/                       Aplicación React (páginas, componentes, hooks, servicios)
+src/mocks/                 Simulación HTTP REST y GraphQL con MSW
+tests/jest/                Pruebas unitarias e integración Jest + RTL
+cypress/e2e/               Seis recorridos Cypress de extremo a extremo
+cypress.config.cjs         Configuración de Cypress
+eslint.config.js           Reglas de linting
+jest.config.cjs            Umbrales de cobertura >=90% por indicador
+scripts/generar-reporte-semana7.mjs  Registra métricas de cobertura REALES
+docs/semana7-resultados.md Informe de cobertura y ejecución de GitHub Actions
+docs/semana7-evaluacion.md Matriz de rúbrica y evidencias
+.github/workflows/semana7-ci.yml  CI/CD con artefactos e informe persistente
+```
+
+### Comentarios del profesor de Semana 6 atendidos
+
+La evaluación anterior destacó Jest, RTL y MSW pero observó que **no bastaba declarar un umbral: había que mostrar los porcentajes concretos y resultados de las pruebas en la entrega**. Por eso Semana 7 genera `docs/semana7-resultados.md`, actualiza este README con los porcentajes medidos, conserva el reporte HTML/JSON y adjunta los vídeos/capturas de los casos Cypress a GitHub Actions.
+
+### Compatibilidad entre navegadores
+
+Se automatiza la ejecución real en Chrome. La compatibilidad manual en Firefox y Vivaldi se documenta según la pauta en [docs/semana7-evaluacion.md](docs/semana7-evaluacion.md). No se afirma que esas pruebas se han vuelto a ejecutar sin nuevas capturas.
+
+**Entrega:** compartir con el docente la URL de la rama [semana-7](https://github.com/maximilianopalasezze/fronted_ll/tree/semana-7). En el enunciado aparece un formato de nombre distinto para el repositorio; se conservó el repositorio histórico `fronted_ll` con ramas independientes según el flujo acordado.

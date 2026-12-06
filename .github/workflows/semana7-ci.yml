@@ -1,0 +1,128 @@
+name: Semana 7 · Calidad, Cypress y evidencias
+on:
+  push:
+    branches: [semana-7]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validar:
+    name: Lint + Jest + MSW + Cypress real
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Instalar dependencias y sincronizar lock
+        run: npm install --no-audit --no-fund
+      - name: ESLint (calidad de código)
+        run: npm run lint:ci
+      - name: Preparar salida de resultados
+        run: mkdir -p output/semana7
+      - name: Jest + RTL + MSW, cobertura >=90% en las tres métricas
+        run: npm run test:coverage -- --json --outputFile=output/semana7/jest-resultados.json
+      - name: Pruebas de integración heredadas
+        run: npm run test:legacy
+      - name: Compilar Vite y worker de MSW
+        run: npm run build
+      - name: Comprobaciones Chromium de desarrollo y producción
+        run: npm run test:browser
+      - name: Verificar instalación de Cypress
+        run: npx cypress verify
+      - name: Ejecutar 6 recorridos E2E en Chrome
+        run: npm run test:e2e:ci
+      - name: Convertir porcentajes reales y resultados en evidencia permanente
+        run: node scripts/generar-reporte-semana7.mjs
+      - name: Resumen visible en GitHub Actions
+        shell: bash
+        run: |
+          cat docs/semana7-resultados.md >> "$GITHUB_STEP_SUMMARY"
+          echo "Cypress: ver capturas y vídeos en artifact semana7-evidencias-cypress." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semana7-cobertura-jest
+          path: |
+            coverage/lcov-report/
+            coverage/coverage-summary.json
+            coverage/lcov.info
+            output/semana7/jest-resultados.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semana7-evidencias-cypress
+          path: |
+            cypress/screenshots/
+            cypress/videos/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semana7-evidencias-chromium
+          path: output/semana7/*.png
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semana7-andes-viajes-dist
+          path: dist/
+          if-no-files-found: error
+      - name: Guardar en GitHub README, cobertura y lock de dependencias comprobados
+        if: success() && github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add package-lock.json public/mockServiceWorker.js README.md docs/semana7-resultados.md
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Semana 7: guardar cobertura real, pruebas y lockfile [skip ci]"
+            git push origin HEAD:semana-7
+          fi
+
+  publicar:
+    name: Publicar Andes Viajes en /semana7/
+    needs: validar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/semana-7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Publicar solamente semana7, preservando las otras semanas
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git worktree add --detach ../gh-pages-semana7 origin/gh-pages
+          mkdir -p ../gh-pages-semana7/semana7
+          find ../gh-pages-semana7/semana7 -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+          cp -a dist/. ../gh-pages-semana7/semana7/
+          cd ../gh-pages-semana7
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- semana7
+          if git diff --cached --quiet; then
+            echo "Semana 7 ya está actualizada."
+          else
+            git commit -m "Publicar Andes Viajes Semana 7"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Enlace del sitio entregable
+        run: echo "https://maximilianopalasezze.github.io/fronted_ll/semana7/" >> "$GITHUB_STEP_SUMMARY"
