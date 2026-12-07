@@ -1,7 +1,5 @@
 /**
  * Semana 7 — pruebas E2E reales (Cypress + navegador Chrome).
- * No sustituimos servicios con cy.intercept: la página utiliza MSW como en producción.
- * Capturas y vídeos son artefactos de GitHub Actions y evidencia de cada flujo.
  */
 describe('Andes Viajes — recorridos principales E2E', () => {
   it('1. muestra el inicio, tres destinos destacados y navega al catálogo', () => {
