@@ -105,13 +105,3 @@ docs/semana7-resultados.md Informe de cobertura y ejecución de GitHub Actions
 docs/semana7-evaluacion.md Matriz de rúbrica y evidencias
 .github/workflows/semana7-ci.yml  CI/CD con artefactos e informe persistente
 ```
-
-### Comentarios del profesor de Semana 6 atendidos
-
-La evaluación anterior destacó Jest, RTL y MSW pero observó que **no bastaba declarar un umbral: había que mostrar los porcentajes concretos y resultados de las pruebas en la entrega**. Por eso Semana 7 genera `docs/semana7-resultados.md`, actualiza este README con los porcentajes medidos, conserva el reporte HTML/JSON y adjunta los vídeos/capturas de los casos Cypress a GitHub Actions.
-
-### Compatibilidad entre navegadores
-
-Se automatiza la ejecución real en Chrome. La compatibilidad manual en Firefox y Vivaldi se documenta según la pauta en [docs/semana7-evaluacion.md](docs/semana7-evaluacion.md). No se afirma que esas pruebas se han vuelto a ejecutar sin nuevas capturas.
-
-**Entrega:** compartir con el docente la URL de la rama [semana-7](https://github.com/maximilianopalasezze/fronted_ll/tree/semana-7). En el enunciado aparece un formato de nombre distinto para el repositorio; se conservó el repositorio histórico `fronted_ll` con ramas independientes según el flujo acordado.
