@@ -1,7 +1,7 @@
 {
-  "name": "viajes-maximiliano-palasezze-pfy2202",
+  "name": "impulso-fitness-maximiliano-palasezze-pfy2202",
   "private": true,
-  "version": "7.0.0",
+  "version": "8.0.0",
   "type": "module",
   "scripts": {
     "predev": "msw init public --save",
@@ -10,10 +10,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "jest --runInBand --coverage",
-    "test:browser": "node --experimental-websocket scripts/verificar-viajes-navegador.mjs",
     "test:unit": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
-    "test:legacy": "node --test tests/viajes.test.js tests/viajesHttp.test.js",
     "lint": "eslint .",
     "lint:ci": "eslint . --quiet",
     "test:e2e": "cypress run --browser chrome",

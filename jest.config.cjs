@@ -1,7 +1,7 @@
 /** Jest con JSDOM compatible con fetch nativo y MSW 2. */
 module.exports = {
   testEnvironment: 'jest-fixed-jsdom',
-  testEnvironmentOptions: { url: 'http://localhost:5173/semana7/', customExportConditions: ['node', 'node-addons'] },
+  testEnvironmentOptions: { url: 'http://localhost:5173/semana8/', customExportConditions: ['node', 'node-addons'] },
   transform: { '^.+\\.(mjs|cjs|js|jsx|ts|tsx)$': 'babel-jest' },
   transformIgnorePatterns: [
     '/node_modules/(?!(msw|@mswjs|@open-draft|until-async|rettime|@bundled-es-modules|headers-polyfill|strict-event-emitter|outvariant)/)'

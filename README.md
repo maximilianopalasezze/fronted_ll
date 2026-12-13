@@ -1,107 +1,97 @@
-# Andes Viajes — Semana 7 | Calidad de componentes frontend
+# Impulso Fit — Evaluación sumativa Semana 8
 
-**Autor:** Maximiliano Palasezze · **Curso:** PFY2202 · **Actividad:** Garantizando la calidad en componentes frontend.
+**Asignatura:** Desarrollo Frontend II (PFY2202) · **Actividad:** Desarrollando componentes frontend con calidad en el código.
 
-**Código:** https://github.com/maximilianopalasezze/fronted_ll/tree/semana-7
+**Código fuente:** https://github.com/maximilianopalasezze/fronted_ll/tree/semana-8
 
-**Aplicación publicada:** https://maximilianopalasezze.github.io/fronted_ll/semana7/
+**Sitio publicado:** https://maximilianopalasezze.github.io/fronted_ll/semana8/
 
-**Pruebas y reportes:** https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana7-ci.yml
+**Pruebas y evidencias:** https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana8-ci.yml
 
-## Descripción de la aplicación
+## Funcionalidades de la aplicación
 
-Andes Viajes permite explorar seis destinos, buscar por ciudad, país o actividad, filtrar por región y consultar vuelos/hoteles de muestra. El usuario puede seleccionar un vuelo y un hotel, revisar su resumen y limpiar la selección, sin realizar reservas reales.
+Impulso Fit es una aplicación de seguimiento de entrenamientos desarrollada con React, HTML y CSS. Permite:
+- Consultar seis entrenamientos mediante **GET /api/entrenamientos** (REST mock, MSW).
+- Filtrar por categoría y buscar por título, nivel y descripción.
+- Abrir detalles de cada rutina mediante **POST /graphql**, operación `ObtenerDetalleEntrenamiento`.
+- Consultar ejercicios, repeticiones, descansos y calorías estimadas.
+- Agregar entrenamientos a **Mi plan**, marcar sesiones como completadas y eliminarlas.
+- Conservar el progreso con `localStorage` en el mismo navegador.
+- Navegar entre Inicio, Catálogo, Detalle, Mi plan y pantalla 404 con React Router.
+- Mostrar estados de carga, errores HTTP y reintentos sin ocultar los datos anteriores.
 
-**Tecnologías:** React 18, React Router, Vite 5, Tailwind CSS 4, MSW 2 para servicios REST y GraphQL simulados, Jest, React Testing Library, Cypress 13 y ESLint 9.
+Los datos y las calorías son ejemplos para la evaluación; no son prescripciones médicas.
 
-## Instalación
+## Instalación y ejecución
 
-Requiere **Node.js 20 o superior**, navegador Google Chrome o Chromium para los tests E2E.
+Requiere **Node.js 20 o superior** y Google Chrome para las pruebas Cypress.
 
 ```bash
-git clone --branch semana-7 --single-branch https://github.com/maximilianopalasezze/fronted_ll.git
+git clone --branch semana-8 --single-branch https://github.com/maximilianopalasezze/fronted_ll.git
 cd fronted_ll
 npm ci
 npm run dev
 ```
 
-Para trabajar con un repositorio ya clonado:
+En una copia del repositorio existente: `git fetch origin`, `git switch --track origin/semana-8` y `npm ci`.
+
+## Pruebas, calidad y cobertura
 
 ```bash
-git fetch origin
-git switch --track origin/semana-7
-npm ci
+npm run lint:ci       # ESLint: errores JavaScript y hooks React
+npm test              # Jest + RTL + MSW con cobertura
+npm run test:unit     # Jest sin reporte
+npm run build         # Compilar Vite y registrar mockServiceWorker
+npm run test:e2e:ci   # Iniciar Vite y ejecutar Cypress en Chrome
+npm run test:e2e:open # Ejecutar Cypress en modo interactivo (Vite abierto)
 ```
 
-Si la rama local ya existe, usa `git switch semana-7` y `git pull --ff-only origin semana-7`.
+Las instrucciones exigen **70 % mínimo** en sentencias, funciones y líneas. La rúbrica otorga el nivel máximo con **90 % o más**, por lo que Jest tiene configurado un umbral de 90 % en los tres indicadores. Se miden los archivos `src/**/*.{js,jsx}` excluyendo únicamente el punto de montaje del navegador `src/main.jsx` y el adaptador exclusivo de Service Worker `src/mocks/browser.js`; ambos se ejercitan en Cypress. No se excluyen módulos de negocio, componentes ni cliente HTTP.
 
-## Pruebas: pasos de ejecución
+### Resultados de cobertura y pruebas comprobados en CI
 
-```bash
-npm run lint:ci       # ESLint: errores de JS, variables y reglas React
-npm test              # Jest + React Testing Library + MSW con cobertura
-npm run test:legacy   # Integraciones heredadas
-npm run build         # Compila React y MSW
-npm run test:e2e:ci   # Inicia Vite y ejecuta Cypress automáticamente en Chrome
-npm run test:e2e:open # Interfaz interactiva de Cypress (ejecutar dev aparte)
-```
+<!-- SEMANA8_RESULTADOS_INICIO -->
+En proceso de validación. Esta sección se actualizará automáticamente con resultados **reales** de GitHub Actions; no se publican porcentajes estimados.
+<!-- SEMANA8_RESULTADOS_FIN -->
 
-### Cobertura y evidencia visible para el docente
+Ver también el informe permanente [docs/semana8-resultados.md](docs/semana8-resultados.md) y los informes HTML/JSON y vídeos Cypress adjuntos a la ejecución de GitHub Actions.
 
-**Nivel CL de la pauta:** 90 % de cobertura. **Mínimo instrucción Semana 7:** 60 % en Stmts, Funcs y Lines. El umbral de Jest exige 90 % en cada indicador. La medición incluye los módulos de `src` y excluye únicamente `main.jsx` y `mocks/browser.js`, cuya integración se verifica en navegador.
+## Casos Cypress E2E
 
-<!-- SEMANA7_RESULTADOS_INICIO -->
-### Resultados verificados de Semana 7
+1. Inicio, catálogo y lectura REST.
+2. Filtros, búsqueda sin tildes y estado vacío.
+3. Consulta GraphQL de ejercicios, repeticiones y calorías.
+4. Agregar rutina, registrar sesión, persistir tras recarga y quitar del plan.
+5. Vista móvil 375×812, menú y ausencia de desplazamiento horizontal.
+6. Ruta 404 y regreso al inicio.
+7. Fallo HTTP 500 simulado mediante MSW **solo en Vite desarrollo** y recuperación con Reintentar.
 
-| Indicador | Cobertura real | Elementos cubiertos |
-|---|---:|---:|
-| Sentencias (Stmts) | 97,34 % | 183/188 |
-| Funciones (Funcs) | 94,28 % | 66/70 |
-| Líneas (Lines) | 97,22 % | 140/144 |
-| Ramas (Branches) | 92,69 % | 165/178 |
+Cypress adjunta capturas y vídeo real de Chrome como artefactos del pipeline. Los errores HTTP artificiales no forman parte de los handlers públicos de la aplicación.
 
-**Jest:** 33/33 pruebas aprobadas en 4 suites.
+## Mejoras aplicadas a la retroalimentación del profesor Marcelo
 
-**Cypress:** 6 recorridos E2E definidos y ejecutados en Chrome desde GitHub Actions.
+- **Componentes aislados:** `EntrenamientoCard` y `EjercicioCard` reemplazan el marcado monolítico; se prueban por separado con RTL.
+- **Cliente compartido:** `obtenerEntrenamientos` es una función exportada y estable, usada directamente por todas las páginas y hooks; se evitan wrappers idénticos.
+- **Prueba de error y reintento de integración:** MSW devuelve HTTP 500 en un test RTL; la pantalla muestra un mensaje y vuelve a cargar sin recargar React.
+- **react-router-dom:** se mantiene la versión 6 estable porque esta SPA utiliza `HashRouter`, `Link`, `NavLink` y `useParams` del paquete DOM, adecuado para GitHub Pages. La recomendación de importar desde `react-router` aplica a versiones y arquitecturas más recientes; migrar no es necesario para la actividad y añadiría riesgo de regresiones.
+- **Separación de errores:** el handler REST público siempre entrega el catálogo; respuestas 500 se insertan solo desde `servidorPruebas.use(...)` en Jest o desde un helper disponible únicamente en desarrollo para Cypress.
+- **Aislamiento de caché:** `limpiarCacheFitness()` borra mapas de caché, pendientes y versiones entre pruebas; también limpiamos `localStorage` al iniciar cada test.
+- **Cobertura demostrable:** GitHub Actions adjunta HTML/JSON y escribe los porcentajes medidos en este README y un documento dedicado.
 
-Informe completo en [GitHub Actions](https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana7-ci.yml) y en el artefacto `semana7-cobertura-jest`.
-
-<!-- SEMANA7_RESULTADOS_FIN -->
-
-El reporte con cifras se conserva en [docs/semana7-resultados.md](docs/semana7-resultados.md) y los archivos HTML/JSON completos se pueden descargar desde los artefactos de [GitHub Actions](https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana7-ci.yml).
-
-### Seis escenarios E2E automatizados con Cypress
-
-| # | Caso | Qué se comprueba |
-|---|---|---|
-| 1 | Inicio y catálogo | Renderizado, tres destinos destacados, navegar al catálogo |
-| 2 | Búsqueda y región | Filtro sin tildes, combinación de filtros y estado vacío |
-| 3 | Elección de viaje | Detalle Roma, vuelo, hotel, resumen y limpieza |
-| 4 | Datos dinámicos | Acceso directo a Cusco, refresco REST/GraphQL sin ocultar datos |
-| 5 | Responsive | Menú de móvil (375×812), destinos y ancho de pantalla |
-| 6 | Ruta incorrecta | Página 404 y retorno al inicio sin recarga |
-
-Los seis casos viven en [cypress/e2e/andes-viajes.cy.js](cypress/e2e/andes-viajes.cy.js). Se ejecutan en navegador real con MSW, no con respuestas manuales de Cypress. Los vídeos y capturas están disponibles en el artefacto `semana7-evidencias-cypress` de Actions.
-
-### Servicios simulados
-
-- REST: `GET /api/destinos`, devuelve catálogo de seis destinos.
-- GraphQL: `POST /graphql`, operación `ObtenerOpcionesDestino`, devuelve vuelos y hoteles únicamente para el destino indicado.
-- En desarrollo y GitHub Pages, `src/main.jsx` inicia MSW antes de montar React.
-- Los servicios viven en `src/services/viajesApi.js` y su hook reutilizable usa `useReducer` para estados de carga, error y reintento.
-
-## Estructura del proyecto
+## Estructura
 
 ```text
-src/                       Aplicación React (páginas, componentes, hooks, servicios)
-src/mocks/                 Simulación HTTP REST y GraphQL con MSW
-tests/jest/                Pruebas unitarias e integración Jest + RTL
-cypress/e2e/               Seis recorridos Cypress de extremo a extremo
-cypress.config.cjs         Configuración de Cypress
-eslint.config.js           Reglas de linting
-jest.config.cjs            Umbrales de cobertura >=90% por indicador
-scripts/generar-reporte-semana7.mjs  Registra métricas de cobertura REALES
-docs/semana7-resultados.md Informe de cobertura y ejecución de GitHub Actions
-docs/semana7-evaluacion.md Matriz de rúbrica y evidencias
-.github/workflows/semana7-ci.yml  CI/CD con artefactos e informe persistente
+src/fitness/data.js              Datos ficticios de rutinas y ejercicios
+src/fitness/api.js               REST, GraphQL, errores y caché
+src/fitness/useConsulta.js       Hook de estado y control de respuestas tardías
+src/fitness/PlanContext.jsx      Persistencia y seguimiento del plan
+src/fitness/components.jsx       Tarjetas, estados accesibles y layout
+src/fitness/pages.jsx            Inicio, Catálogo, Detalle, Mi plan y 404
+src/mocks/handlers.js            Endpoints simulados de MSW
+tests/jest/                     Pruebas unitarias y de integración RTL/MSW
+cypress/e2e/impulso-fit.cy.js    7 recorridos E2E reales
+docs/semana8-resultados.md       Porcentajes de cobertura comprobados
+.github/workflows/semana8-ci.yml Validación, evidencia y publicación en /semana8/
 ```
+
+**Entrega:** la pauta solicita un repositorio llamado `fitness-nombre-apellido-siglaCurso`. Esta rama utiliza el repositorio histórico `fronted_ll` para conservar las entregas de semanas previas; el formato del nombre queda como única diferencia administrativa, sin impacto técnico.
