@@ -1,0 +1,118 @@
+name: Semana 8 · Sumativa fitness, cobertura y Cypress
+on:
+  push:
+    branches: [semana-8]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validar:
+    name: Calidad + Jest + MSW + siete E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Instalar dependencias y sincronizar package-lock
+        run: npm install --no-audit --no-fund
+      - name: ESLint y consistencia
+        run: npm run lint:ci
+      - name: Crear carpeta de resultados
+        run: mkdir -p output/semana8
+      - name: Jest + React Testing Library + MSW con cobertura mínima del 90 por ciento
+        run: npm run test:coverage -- --json --outputFile=output/semana8/jest-resultados.json
+      - name: Compilar aplicación fitness y worker MSW
+        run: npm run build
+      - name: Verificar instalación de Cypress
+        run: npx cypress verify
+      - name: Ejecutar siete pruebas E2E en Chrome
+        run: npm run test:e2e:ci
+      - name: Registrar porcentajes reales y resultados de pruebas
+        run: node scripts/generar-reporte-semana8.mjs
+      - name: Mostrar resultados al docente directamente en Actions
+        shell: bash
+        run: |
+          cat docs/semana8-resultados.md >> "$GITHUB_STEP_SUMMARY"
+          echo "Cypress: siete pruebas; capturas y video en artifact semana8-evidencias-cypress." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semana8-cobertura-jest
+          path: |
+            coverage/lcov-report/
+            coverage/coverage-summary.json
+            coverage/lcov.info
+            output/semana8/jest-resultados.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semana8-evidencias-cypress
+          path: |
+            cypress/screenshots/
+            cypress/videos/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semana8-impulso-fit-dist
+          path: dist/
+          if-no-files-found: error
+      - name: Subir lockfile y evidencias medibles a README y docs
+        if: success() && github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add package-lock.json public/mockServiceWorker.js README.md docs/semana8-resultados.md
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Semana 8: informe real de cobertura y pruebas, lockfile [skip ci]"
+            git push origin HEAD:semana-8
+          fi
+
+  publicar:
+    name: Publicar Impulso Fit en /semana8/
+    needs: validar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/semana-8'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Publicar solo semana8 conservando todas las semanas anteriores
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git worktree add --detach ../gh-pages-semana8 origin/gh-pages
+          mkdir -p ../gh-pages-semana8/semana8
+          find ../gh-pages-semana8/semana8 -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+          cp -a dist/. ../gh-pages-semana8/semana8/
+          cd ../gh-pages-semana8
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- semana8
+          if git diff --cached --quiet; then
+            echo "Semana 8 ya está actualizada."
+          else
+            git commit -m "Publicar Impulso Fit Semana 8"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Mostrar enlace de la web
+        run: echo "https://maximilianopalasezze.github.io/fronted_ll/semana8/" >> "$GITHUB_STEP_SUMMARY"
