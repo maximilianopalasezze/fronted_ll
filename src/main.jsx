@@ -6,6 +6,15 @@ import './styles.css';
 async function iniciar(){
   const {worker}=await import('./mocks/browser.js');
   await worker.start({onUnhandledRequest:'bypass',serviceWorker:{url:import.meta.env.BASE_URL+'mockServiceWorker.js'}});
+  // Interfaz de pruebas disponible SOLO en Vite desarrollo; no se publica.
+  if (import.meta.env.DEV) {
+    const { http, HttpResponse } = await import('msw');
+    window.__fitnessTestApi = {
+      fallarLista: () => worker.use(http.get('*/api/entrenamientos',
+        () => HttpResponse.json({mensaje:'Fallo simulado para Cypress'}, {status:500}))),
+      restaurar: () => worker.resetHandlers()
+    };
+  }
   ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><HashRouter><App/></HashRouter></React.StrictMode>);
 }
 iniciar().catch(()=>{
