@@ -51,7 +51,21 @@ Las instrucciones exigen **70 % mínimo** en sentencias, funciones y líneas. La
 ### Resultados de cobertura y pruebas comprobados en CI
 
 <!-- SEMANA8_RESULTADOS_INICIO -->
-En proceso de validación. Esta sección se actualizará automáticamente con resultados **reales** de GitHub Actions; no se publican porcentajes estimados.
+### Resultados reales de Semana 8
+
+| Indicador | Cobertura obtenida | Elementos cubiertos |
+|---|---:|---:|
+| Sentencias (Stmts) | **96,72 %** | 207/214 |
+| Funciones (Funcs) | **94,44 %** | 85/90 |
+| Líneas (Lines) | **97,24 %** | 141/145 |
+| Ramas (Branches) | **94,08 %** | 159/169 |
+
+**Jest + RTL + MSW:** 38/38 pruebas aprobadas en 4 suites.
+
+**Cypress:** 7 de 7 pruebas E2E ejecutadas y aprobadas en Chrome mediante GitHub Actions.
+
+**ESLint, compilación y despliegue:** consulta [GitHub Actions](https://github.com/maximilianopalasezze/fronted_ll/actions/workflows/semana8-ci.yml).
+
 <!-- SEMANA8_RESULTADOS_FIN -->
 
 Ver también el informe permanente [docs/semana8-resultados.md](docs/semana8-resultados.md) y los informes HTML/JSON y vídeos Cypress adjuntos a la ejecución de GitHub Actions.
