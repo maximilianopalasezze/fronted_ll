@@ -46,8 +46,6 @@ npm run test:e2e:ci   # Iniciar Vite y ejecutar Cypress en Chrome
 npm run test:e2e:open # Ejecutar Cypress en modo interactivo (Vite abierto)
 ```
 
-Las instrucciones exigen **70 % mínimo** en sentencias, funciones y líneas. La rúbrica otorga el nivel máximo con **90 % o más**, por lo que Jest tiene configurado un umbral de 90 % en los tres indicadores. Se miden los archivos `src/**/*.{js,jsx}` excluyendo únicamente el punto de montaje del navegador `src/main.jsx` y el adaptador exclusivo de Service Worker `src/mocks/browser.js`; ambos se ejercitan en Cypress. No se excluyen módulos de negocio, componentes ni cliente HTTP.
-
 ### Resultados de cobertura y pruebas comprobados en CI
 
 <!-- SEMANA8_RESULTADOS_INICIO -->
@@ -82,16 +80,6 @@ Ver también el informe permanente [docs/semana8-resultados.md](docs/semana8-res
 
 Cypress adjunta capturas y vídeo real de Chrome como artefactos del pipeline. Los errores HTTP artificiales no forman parte de los handlers públicos de la aplicación.
 
-## Mejoras aplicadas a la retroalimentación del profesor Marcelo
-
-- **Componentes aislados:** `EntrenamientoCard` y `EjercicioCard` reemplazan el marcado monolítico; se prueban por separado con RTL.
-- **Cliente compartido:** `obtenerEntrenamientos` es una función exportada y estable, usada directamente por todas las páginas y hooks; se evitan wrappers idénticos.
-- **Prueba de error y reintento de integración:** MSW devuelve HTTP 500 en un test RTL; la pantalla muestra un mensaje y vuelve a cargar sin recargar React.
-- **react-router-dom:** se mantiene la versión 6 estable porque esta SPA utiliza `HashRouter`, `Link`, `NavLink` y `useParams` del paquete DOM, adecuado para GitHub Pages. La recomendación de importar desde `react-router` aplica a versiones y arquitecturas más recientes; migrar no es necesario para la actividad y añadiría riesgo de regresiones.
-- **Separación de errores:** el handler REST público siempre entrega el catálogo; respuestas 500 se insertan solo desde `servidorPruebas.use(...)` en Jest o desde un helper disponible únicamente en desarrollo para Cypress.
-- **Aislamiento de caché:** `limpiarCacheFitness()` borra mapas de caché, pendientes y versiones entre pruebas; también limpiamos `localStorage` al iniciar cada test.
-- **Cobertura demostrable:** GitHub Actions adjunta HTML/JSON y escribe los porcentajes medidos en este README y un documento dedicado.
-
 ## Estructura
 
 ```text
@@ -108,4 +96,3 @@ docs/semana8-resultados.md       Porcentajes de cobertura comprobados
 .github/workflows/semana8-ci.yml Validación, evidencia y publicación en /semana8/
 ```
 
-**Entrega:** la pauta solicita un repositorio llamado `fitness-nombre-apellido-siglaCurso`. Esta rama utiliza el repositorio histórico `fronted_ll` para conservar las entregas de semanas previas; el formato del nombre queda como única diferencia administrativa, sin impacto técnico.
