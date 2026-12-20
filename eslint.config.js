@@ -36,6 +36,8 @@ export default [
   { files: ['tests/**'], languageOptions: { globals: globals.jest } },
   {
     files: ['cypress/**/*.js'],
-    languageOptions: { globals: { ...globals.mocha, cy: 'readonly', Cypress: 'readonly' } },
+    languageOptions: {
+      globals: { ...globals.mocha, expect: 'readonly', cy: 'readonly', Cypress: 'readonly' },
+    },
   },
 ]
