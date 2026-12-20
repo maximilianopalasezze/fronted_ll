@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 210" fill="none">
+ <defs>
+  <linearGradient id="pag" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#fff8db"/><stop offset=".8" stop-color="#ffedc5"/><stop offset="1" stop-color="#dec498"/>
+  </linearGradient>
+  <linearGradient id="taza">
+   <stop stop-color="#bf5436"/><stop offset=".7" stop-color="#f58c53"/><stop offset="1" stop-color="#ffad6e"/>
+  </linearGradient>
+  <g id="hoja">
+   <path d="M0 0C-37-12-33-45-10-64C8-55 27-27 0 0Z" fill="currentColor"/>
+   <path d="M0 0Q-1-24-10-58" stroke="#dce6ba" stroke-opacity=".55" stroke-width="1.4"/>
+  </g>
+  <g id="estrella"><path d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z" fill="#db8a3e"/></g>
+  <path id="libro" d="M0 0H195V32H0C-18 32-18 0 0 0Z"/>
+  <g id="hojas">
+   <path fill="url(#pag)" d="M122 4H194Q190 15 194 28H122Q109 16 122 4Z"/>
+   <path stroke="#cda880" stroke-width="1" opacity=".65" d="M125 10H173M143 15H192M122 22H189M141 25H189"/>
+  </g>
+ </defs>
+ <circle cx="311" cy="137" r="124" fill="#c9dfc6"/>
+ <circle cx="311" cy="137" r="111" stroke="#ecf2db" stroke-width="1.2"/>
+ <circle cx="235" cy="59" r="34" fill="#f7c777"/>
+ <path d="M38 191q11-88 88-81t100 83m76-3q59-136 136-100t65 103" fill="#d2e4cd"/>
+ <ellipse cx="286" cy="191" rx="219" ry="11" fill="#91b7a4" opacity=".5"/>
+ <g stroke="#377361" stroke-width="2.8" stroke-linecap="round">
+  <path d="M397 159Q393 93 433 41M399 152Q387 68 349 38M399 169Q409 118 463 94M403 165Q389 109 346 96"/>
+ </g>
+ <g color="#4d9070">
+  <use href="#hoja" transform="translate(399 114) rotate(51) scale(1.1)"/>
+  <use href="#hoja" transform="translate(387 90) rotate(-39) scale(.9)"/>
+  <use href="#hoja" transform="translate(433 114) rotate(82) scale(.92)"/>
+  <use href="#hoja" transform="translate(382 126) rotate(-51) scale(.87)"/>
+ </g>
+ <g color="#1f594e">
+  <use href="#hoja" transform="translate(416 72) rotate(46) scale(1.15)"/>
+  <use href="#hoja" transform="translate(403 148) rotate(73) scale(.94)"/>
+  <use href="#hoja" transform="translate(394 106) rotate(-4) scale(1.18)"/>
+  <use href="#hoja" transform="translate(367 62) rotate(-37) scale(.9)"/>
+ </g>
+ <path d="M365 132H438L430 182Q429 191 419 191H385Q375 191 374 182Z" fill="#b75336"/>
+ <path d="M365 132H413L408 182Q407 191 402 191H385Q375 191 374 182Z" fill="#df7647"/>
+ <rect x="360" y="129" width="83" height="12" rx="4" fill="#ef9560"/>
+ <path d="M375 157l10 9 10-9 10 9 10-9 10 9 9-9" stroke="#ffce86" stroke-width="2.3"/>
+ <g transform="translate(146 154) scale(1.16 1.17)">
+  <use href="#libro" fill="#143f39"/><use href="#hojas"/>
+  <path d="M6 1V31M11 1V31M95 1V31M100 1V31" stroke="#f5bd73" stroke-width="2"/>
+  <path d="M39 16H67M53 9l6 7-6 7-6-7Z" stroke="#f5bd73" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(344 124) scale(-1.13 .94)">
+  <use href="#libro" fill="#cf5a36"/><use href="#hojas"/>
+  <path d="M7 1V31M90 1V31M96 1V31" stroke="#ffa56d" stroke-width="2"/>
+  <path d="M29 16H69" stroke="#ffe8a4" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(137 89) scale(1.09 1.08)">
+  <use href="#libro" fill="#277367"/><use href="#hojas"/>
+  <path d="M5 1V31M11 1V31M96 1V31M102 1V31" stroke="#f8d991" stroke-width="2"/>
+  <path d="M35 12H78M45 19H68" stroke="#f8d991" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M143 16H158V47L151 40L143 47Z" fill="#e2853a"/>
+ </g>
+ <g transform="translate(173 64) rotate(-5) scale(.92 .8)">
+  <use href="#libro" fill="#dd8d32"/><use href="#hojas"/>
+  <path d="M0 1V31M12 1V31M96 1V31M104 1V31" stroke="#ffe8a8" stroke-width="3"/>
+  <path d="M29 13H76M43 19H87" stroke="#fbe7b5" stroke-width="2.5" stroke-linecap="round"/>
+ </g>
+ <path d="M73 148C38 143 45 178 77 174" stroke="#bf5b36" stroke-width="9"/>
+ <path d="M65 140H143Q143 191 111 191H98Q66 190 65 140" fill="url(#taza)"/>
+ <ellipse cx="104" cy="141" rx="39" ry="7" fill="#ffd5a3"/>
+ <ellipse cx="104" cy="143" rx="35" ry="4.5" fill="#673927"/>
+ <path d="M94 163L104 155L114 163L104 171Z" fill="#ffdd96"/>
+ <path d="M89 123C103 103 72 106 92 82M110 119C123 101 96 100 116 74" stroke="#fffef2" stroke-width="3.5" stroke-linecap="round"/>
+ <use href="#estrella" x="146" y="40"/><use href="#estrella" x="488" y="57"/>
+ <use href="#estrella" transform="translate(57 73) scale(.65)"/><use href="#estrella" transform="translate(466 163) scale(.68)"/>
+ <path d="M270 27q9-9 17 0q4-9 14-10M306 40q6-6 12-2q3-5 9-6" stroke="#487c62" stroke-linecap="round" stroke-width="2"/>
+</svg>
