@@ -72,12 +72,3 @@ La interfaz utiliza la paleta de Librería Horizonte de la semana 4. El catálog
 | `npm run build:html` | Crea el archivo autónomo para AVA en `artifacts/`. El sufijo Semana1 reproduce el nombre que indica el paso 1 de la guía de la EFT. |
 
 Los comandos de Cypress inician y cierran su servidor y solicitan un puerto libre. No hace falta ejecutar Vite en otra consola. Si npm omitió la descarga del binario, ejecutar `npx cypress install` y `npx cypress verify`. El HTML autónomo se abre directamente en el navegador y utiliza el interceptor de MSW para archivos locales. Para inspeccionar el service worker, usar la aplicación servida con Vite o GitHub Pages.
-
-### Estrategia de pruebas
-
-- Jest prueba el modelo, las respuestas, las fechas y los casos límite. Cada prueba recibe un store nuevo. Al terminar se limpia la caché y se restauran los manejadores de MSW.
-- React Testing Library recorre filtros, navegación, historial, arranque, HTTP 500, errores GraphQL y recuperación sin perder el resultado previo.
-- Cypress recorre el catálogo, género y disponibilidad, búsqueda, historial, directorio, detalle directo, móvil, página 404 y recuperación del servicio. Usa nombres accesibles y condiciones observables.
-- La cobertura se calcula sobre los archivos JavaScript y JSX de `src`, incluidos el arranque y los mocks. Jest exige al menos 90 % en líneas, funciones y sentencias, y 80 % en ramas. Cypress exige más del 50 % en cada métrica y falla si falta instrumentar un archivo. La proporción de casos aprobados y la cobertura de código se informan por separado.
-
-[El flujo de GitHub Actions](.github/workflows/semana9-ci.yml) genera un resumen desde los reportes reales, guarda las capturas, los resultados, el HTML y el ZIP en `semana9-evidencias` y publica solo la carpeta `semana9` en GitHub Pages después de superar las verificaciones. La versión publicada es el mismo build que se probó sin instrumentación.
