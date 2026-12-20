@@ -1,4 +1,5 @@
 module.exports = {
+  globals: { __PORTADAS__: {} },
   testEnvironment: 'jest-fixed-jsdom',
   testEnvironmentOptions: {
     url: 'http://localhost/biblioteca/',

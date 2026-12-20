@@ -19,7 +19,7 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       parserOptions: { ecmaFeatures: { jsx: true } },
-      globals: { ...globals.browser, ...globals.node },
+      globals: { ...globals.browser, ...globals.node, __PORTADAS__: 'readonly' },
     },
     plugins: { react, 'react-hooks': hooks },
     rules: {

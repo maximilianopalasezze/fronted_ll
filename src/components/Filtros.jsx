@@ -72,7 +72,7 @@ export function Vistas() {
   const dispatch = useDispatch()
   return (
     <div
-      className="flex gap-1 rounded-xl border border-linea bg-white p-1"
+      className="flex gap-1 rounded-xl border border-linea bg-panel p-1"
       role="group"
       aria-label="Presentación de libros"
     >

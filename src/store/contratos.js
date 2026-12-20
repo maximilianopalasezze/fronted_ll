@@ -6,7 +6,7 @@ const obra = (valor) =>
   texto(valor.autor) &&
   /^\d{13}$/.test(valor.isbn) &&
   texto(valor.genero) &&
-  texto(valor.portada)
+  valor.portada === `./portadas/${valor.isbn}.jpg`
 const fecha = (valor) => /^\d{4}-\d{2}-\d{2}$/.test(valor) && !Number.isNaN(Date.parse(valor))
 const fechas = (p) => fecha(p?.inicio) && fecha(p.devolucion) && p.devolucion >= p.inicio
 const lista = (valor, validar) => Array.isArray(valor) && valor.every(validar)

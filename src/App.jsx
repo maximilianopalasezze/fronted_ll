@@ -14,7 +14,7 @@ function Cabecera() {
     window.scrollTo(0, 0)
   }, [pathname])
   return (
-    <header className="border-b border-linea bg-white">
+    <header className="border-b border-linea bg-cabecera">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only"

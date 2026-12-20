@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 // Solo se instrumenta el segundo build, nunca el que se sirve en Pages.
 export default defineConfig(({ mode }) => ({
   base: './',
+  define: { __PORTADAS__: {} },
   plugins: [
     react(
       mode === 'cobertura'

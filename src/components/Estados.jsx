@@ -7,7 +7,7 @@ export function Consulta({ consulta, children }) {
   return (
     <>
       {isFetching && (
-        <p role="status" className="my-4 flex items-center gap-2 text-verde">
+        <p role="status" className="my-4 flex items-center gap-2 text-acento">
           <LoaderCircle className="motion-safe:animate-spin" size={20} />
           {sinDatos ? 'Cargando…' : 'Actualizando…'}
         </p>
@@ -15,7 +15,7 @@ export function Consulta({ consulta, children }) {
       {error && (
         <div
           role="alert"
-          className="my-5 flex flex-wrap items-center gap-3 rounded-2xl bg-orange-50 p-5 text-orange-950"
+          className="my-5 flex flex-wrap items-center gap-3 rounded-2xl bg-error/10 p-5 text-error"
         >
           <AlertCircle size={21} />
           <span>{error}</span>

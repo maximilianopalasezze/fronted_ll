@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRoot } from 'react-dom/client'
 import { Consulta } from '../src/components/Estados.jsx'
@@ -59,7 +59,13 @@ test('al actualizar se mantiene el contenido visible junto al aviso de progreso'
   expect(screen.getByText('Colección anterior')).toBeVisible()
 })
 
-test('una portada sin ilustración conocida conserva el título de la obra', () => {
-  render(<Portada libro={{ ...libros[0], portada: 'otra' }} />)
-  expect(screen.getByText(libros[0].titulo)).toBeVisible()
+test('si falla una portada muestra el título y recupera la imagen al cambiar de libro', () => {
+  const [obra, siguiente] = libros
+  const { rerender } = render(<Portada libro={obra} />)
+  const imagen = screen.getByRole('img', { name: new RegExp(obra.titulo) })
+  expect(imagen).toHaveAttribute('src', obra.portada)
+  fireEvent.error(imagen)
+  expect(screen.getByText(obra.titulo)).toBeVisible()
+  rerender(<Portada libro={siguiente} />)
+  expect(screen.getByRole('img')).toHaveAttribute('src', siguiente.portada)
 })

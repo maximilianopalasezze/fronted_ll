@@ -1,8 +1,16 @@
 import { build } from 'vite'
+import { libros } from '../src/data/biblioteca.js'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 
 // Versión de un solo archivo para AVA. En disco, MSW usa su interceptor de fetch.
+const portadas = {}
+for (const { portada } of libros) {
+  const imagen = await readFile('public/' + portada)
+  portadas[portada] = 'data:image/jpeg;base64,' + imagen.toString('base64')
+}
+
 const { output } = await build({
+  define: { __PORTADAS__: JSON.stringify(portadas) },
   build: {
     write: false,
     cssCodeSplit: false,

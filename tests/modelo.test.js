@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { lectores, libros, prestamos } from '../src/data/biblioteca.js'
 import { fichaLibro, fichaUsuario } from '../src/mocks/modelo.js'
 import { esCatalogo, esDirectorio, esLibro } from '../src/store/contratos.js'
@@ -109,4 +111,13 @@ describe('Límite, búsqueda y presentación', () => {
     expect(cantidad(0, 'libro')).toBe('0 libros')
     expect(cantidad(2, 'autor', 'autores')).toBe('2 autores')
   })
+})
+
+test('el catálogo usa una portada JPEG local y diferente para cada ISBN', () => {
+  expect(new Set(libros.map((l) => l.isbn)).size).toBe(libros.length)
+  for (const libro of libros) {
+    expect(libro.portada).toBe(`./portadas/${libro.isbn}.jpg`)
+    const bytes = readFileSync(resolve('public', libro.portada))
+    expect(Array.from(bytes.subarray(0, 3))).toEqual([255, 216, 255])
+  }
 })

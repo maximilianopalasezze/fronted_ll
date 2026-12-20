@@ -31,6 +31,12 @@ describe('Biblioteca pública de solo lectura', () => {
         )
       }
     })
+    cy.findByRole('article', { name: obra.titulo })
+      .findByRole('img')
+      .should('be.visible')
+      .and((imagen) => {
+        expect(imagen[0].naturalWidth).to.be.greaterThan(0)
+      })
     captura('01-catalogo')
   })
 

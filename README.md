@@ -34,13 +34,17 @@ Si se usa el ZIP, descomprimirlo, abrir la carpeta que contiene `package.json` y
 | --- | --- |
 | Navegación | React 18 y `HashRouter` de `react-router` 7. Las rutas `#/`, `#/libros/:id`, `#/usuarios` y `#/usuarios/:id` admiten acceso directo desde un alojamiento estático. Una ruta o ficha inexistente devuelve una vista 404 con opción de regreso. |
 | Estado | React Redux y Redux Toolkit. El slice de filtros conserva búsquedas y vista al navegar. RTK Query deduplica peticiones y conserva cada consulta cinco minutos tras la última suscripción. Al refrescar se mantiene el último resultado de la clave actual. |
-| Interfaz | Tailwind CSS 4, componentes React, iconos Lucide, fuentes locales DM Sans y Lora. El logotipo, la escena y las portadas se dibujan con SVG. Hay navegación por teclado, región de estado, alertas, reintento y adaptación móvil. |
+| Interfaz | Tailwind CSS 4, componentes React, iconos Lucide, fuentes locales DM Sans y Lora. El logotipo y la ilustración son SVG. Las [portadas de las ediciones](docs/portadas.md) son imágenes locales identificadas por ISBN. Hay navegación por teclado, región de estado, alertas, reintento y adaptación móvil. |
 | REST | `GET api/libros` entrega título, autor, ISBN, género, número de copias, disponibilidad y titulares de préstamos vigentes. |
 | GraphQL | `POST graphql` ejecuta las operaciones `UsuariosConPrestamos` y `DetalleLibro` mediante un esquema de solo lectura. La variable `id` identifica cada libro. |
 | Consistencia | MSW utiliza la misma colección de libros, usuarios y préstamos en el navegador y en Jest. Una devolución queda en el historial. Las copias disponibles se calculan restando los préstamos activos al total de ejemplares. |
 | Errores | El cliente comprueba la estructura de cada respuesta, rechaza inventarios incoherentes y distingue los errores de red, espera de 10 segundos, HTTP, JSON y GraphQL. Los fallos simulados se inyectan únicamente en los tests. |
 
 Las rutas HTTP son relativas al directorio del sitio. Para comprobarlas, abrir las herramientas del navegador, elegir **Red**, recargar y abrir una ficha. La petición GET contiene el catálogo. En el POST se pueden inspeccionar la consulta, las variables y el resultado. La respuesta de MSW procede de un service worker.
+
+### Portadas y presentación
+
+La interfaz utiliza la paleta de Librería Horizonte de la semana 4. El catálogo, las fichas y los historiales comparten el componente de portada. Las imágenes de [public/portadas](public/portadas) se cargan bajo demanda y se integran en el HTML autónomo al compilarlo. Una prueba comprueba que cada ISBN tenga un JPEG local. Se puede consultar la [procedencia de cada cubierta](docs/portadas.md).
 
 ## Estructura
 
