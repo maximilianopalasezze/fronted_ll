@@ -1,9 +1,18 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
-  plugins:[react(), tailwindcss()],
-  // Compatible con /fronted_ll/semana8/ y HashRouter.
-  base:'./'
-});
+// Solo se instrumenta el segundo build, nunca el que se sirve en Pages.
+export default defineConfig(({ mode }) => ({
+  base: './',
+  plugins: [
+    react(
+      mode === 'cobertura'
+        ? {
+            babel: { plugins: [['istanbul', { include: ['src/**/*.{js,jsx}'] }]] },
+          }
+        : {},
+    ),
+    tailwindcss(),
+  ],
+}))

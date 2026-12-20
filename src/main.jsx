@@ -1,22 +1,37 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
-import App from './App.jsx';
-import './styles.css';
-async function iniciar(){
-  const {worker}=await import('./mocks/browser.js');
-  await worker.start({onUnhandledRequest:'bypass',serviceWorker:{url:import.meta.env.BASE_URL+'mockServiceWorker.js'}});
-  // Interfaz de pruebas disponible SOLO en Vite desarrollo; no se publica.
-  if (import.meta.env.DEV) {
-    const { http, HttpResponse } = await import('msw');
-    window.__fitnessTestApi = {
-      fallarLista: () => worker.use(http.get('*/api/entrenamientos',
-        () => HttpResponse.json({mensaje:'Fallo simulado para Cypress'}, {status:500}))),
-      restaurar: () => worker.resetHandlers()
-    };
+import { createRoot } from 'react-dom/client'
+import { Provider } from 'react-redux'
+import { HashRouter } from 'react-router'
+import { App } from './App.jsx'
+import { crearStore } from './store/index.js'
+import './styles.css'
+
+const root = createRoot(document.getElementById('root'))
+
+async function iniciar() {
+  try {
+    const { iniciarBiblioteca } = await import('./mocks/browser.js')
+    await iniciarBiblioteca()
+  } catch {
+    root.render(
+      <main className="mx-auto max-w-lg p-10">
+        <p role="alert">
+          No se pudo iniciar la biblioteca. Abre la aplicación mediante HTTPS o localhost y permite los
+          service workers.
+        </p>
+        <button className="accion mt-4" onClick={iniciar}>
+          Reintentar
+        </button>
+      </main>,
+    )
+    return
   }
-  ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><HashRouter><App/></HashRouter></React.StrictMode>);
+  root.render(
+    <Provider store={crearStore()}>
+      <HashRouter>
+        <App />
+      </HashRouter>
+    </Provider>,
+  )
 }
-iniciar().catch(()=>{
-  document.getElementById('root').innerHTML='<main style="padding:3rem;color:#fff"><h1>No se pudo iniciar Impulso Fit</h1><p>Comprueba que tu navegador admita Service Workers y recarga la página.</p><button onclick="location.reload()">Reintentar</button></main>';
-});
+
+iniciar()

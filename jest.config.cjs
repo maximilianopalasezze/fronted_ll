@@ -1,17 +1,18 @@
-/** Jest con JSDOM compatible con fetch nativo y MSW 2. */
 module.exports = {
   testEnvironment: 'jest-fixed-jsdom',
-  testEnvironmentOptions: { url: 'http://localhost:5173/semana8/', customExportConditions: ['node', 'node-addons'] },
-  transform: { '^.+\\.(mjs|cjs|js|jsx|ts|tsx)$': 'babel-jest' },
+  testEnvironmentOptions: {
+    url: 'http://localhost/biblioteca/',
+    customExportConditions: ['node', 'node-addons'],
+  },
+  transform: { '^.+\\.[cm]?[jt]sx?$': 'babel-jest' },
   transformIgnorePatterns: [
-    '/node_modules/(?!(msw|@mswjs|@open-draft|until-async|rettime|@bundled-es-modules|headers-polyfill|strict-event-emitter|outvariant)/)'
+    '/node_modules/(?!(msw|@mswjs|@open-draft|until-async|rettime|@bundled-es-modules|headers-polyfill|strict-event-emitter|outvariant)/)',
   ],
-  setupFilesAfterEnv: ['<rootDir>/tests/jest/setup.js'],
-  testMatch: ['<rootDir>/tests/jest/**/*.test.[jt]s', '<rootDir>/tests/jest/**/*.test.jsx'],
-  collectCoverageFrom: ['src/**/*.{js,jsx}','!src/main.jsx','!src/mocks/browser.js'],
-  coverageProvider: 'babel',
-  coverageReporters: ['text','text-summary','html','json-summary','lcov'],
-  coverageDirectory: 'coverage',
-  coverageThreshold: { global: { statements: 90, functions: 90, lines: 90 } },
-  testTimeout: 16000, clearMocks: true
-};
+  setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
+  testMatch: ['<rootDir>/tests/**/*.test.[jt]s?(x)'],
+  collectCoverageFrom: ['src/**/*.{js,jsx}'],
+  coverageReporters: ['text', 'text-summary', 'html', 'json-summary', 'lcov'],
+  coverageDirectory: 'coverage/jest',
+  coverageThreshold: { global: { statements: 90, functions: 90, lines: 90, branches: 80 } },
+  clearMocks: true,
+}

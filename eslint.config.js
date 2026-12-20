@@ -1,32 +1,41 @@
-import js from '@eslint/js';
-import globals from 'globals';
-import react from 'eslint-plugin-react';
-import reactHooks from 'eslint-plugin-react-hooks';
+import js from '@eslint/js'
+import globals from 'globals'
+import react from 'eslint-plugin-react'
+import hooks from 'eslint-plugin-react-hooks'
 
-/** Linting reproducible de React, pruebas, Cypress y scripts de la agencia. */
 export default [
-  { ignores: ['node_modules/**','dist/**','coverage/**','output/**',
-    'public/mockServiceWorker.js','cypress/screenshots/**','cypress/videos/**'] },
   {
-    files: ['**/*.{js,jsx,mjs,cjs}'],
+    ignores: [
+      'dist*/**',
+      'coverage/**',
+      'artifacts/**',
+      'public/**',
+      'cypress/videos/**',
+      'cypress/screenshots/**',
+    ],
+  },
+  {
+    files: ['**/*.{js,jsx,cjs,mjs}'],
     languageOptions: {
       ecmaVersion: 'latest',
-      sourceType: 'module',
       parserOptions: { ecmaFeatures: { jsx: true } },
-      globals: { ...globals.browser, ...globals.node, ...globals.jest,
-        cy: 'readonly', Cypress: 'readonly' }
+      globals: { ...globals.browser, ...globals.node },
     },
-    plugins: { react, 'react-hooks': reactHooks },
+    plugins: { react, 'react-hooks': hooks },
     rules: {
       ...js.configs.recommended.rules,
       'react/jsx-uses-vars': 'error',
       'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
-      'no-undef': 'error',
-      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^React$' }],
-      eqeqeq: ['error','always', { null: 'ignore' }],
-      'no-empty': ['error', { allowEmptyCatch: true }],
-      'no-eval': 'error'
-    }
-  }
-];
+      'react-hooks/exhaustive-deps': 'error',
+      'react/jsx-key': 'error',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      'no-duplicate-imports': 'error',
+      eqeqeq: ['error', 'always'],
+    },
+  },
+  { files: ['tests/**'], languageOptions: { globals: globals.jest } },
+  {
+    files: ['cypress/**/*.js'],
+    languageOptions: { globals: { ...globals.mocha, cy: 'readonly', Cypress: 'readonly' } },
+  },
+]
