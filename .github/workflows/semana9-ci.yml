@@ -19,30 +19,80 @@ jobs:
     env:
       E2E_BROWSER: chrome
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: ~/.cache/Cypress
           key: cypress-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npm ci --no-audit --no-fund
       - run: npm run lint
+      - name: Ejecutar Jest, React Testing Library y MSW
+        run: |
+          mkdir -p artifacts
+          npm test -- --json --outputFile=artifacts/jest.json
       - run: npx cypress verify
       - name: Comprobar la compilación de producción en Chrome
         run: npm run test:e2e
       - name: Medir con Istanbul los recorridos de Cypress
         run: npm run test:e2e:coverage
-      - name: Conservar resultados y capturas
+      - name: Generar HTML para AVA y resumen de pruebas
+        run: |
+          npm run build:html
+          node scripts/resumen.mjs
+          cat artifacts/resultados.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Preparar código fuente
+        run: git archive --format=zip --prefix=Lecturas_para_Todos/ -o artifacts/Maximiliano_Palasezze_PFY2202_EFT_S9.zip HEAD
+      - name: Conservar resultados, HTML, ZIP y capturas
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: semana9-evidencias
           path: |
             artifacts/
             coverage/
           if-no-files-found: warn
+      - name: Guardar la versión que pasó las pruebas
+        uses: actions/upload-artifact@v6
+        with:
+          name: semana9-sitio
+          path: dist/
+          if-no-files-found: error
+
+  publicar:
+    name: Publicar la biblioteca en GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: validar
+    if: github.ref == 'refs/heads/semana-9' && github.event_name == 'push'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+      - uses: actions/download-artifact@v7
+        with:
+          name: semana9-sitio
+          path: ${{ runner.temp }}/sitio
+      - name: Actualizar exclusivamente el directorio semana9
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/sitio/index.html"
+          test -s "$RUNNER_TEMP/sitio/mockServiceWorker.js"
+          mkdir -p semana9
+          rsync -a --delete "$RUNNER_TEMP/sitio/" semana9/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- semana9
+          if ! git diff --cached --quiet; then
+            git commit -m "Publicar Lecturas para Todos desde ${GITHUB_SHA::7}"
+            git push origin HEAD:gh-pages
+          fi
+          echo "[Abrir Lecturas para Todos](https://maximilianopalasezze.github.io/fronted_ll/semana9/)" >> "$GITHUB_STEP_SUMMARY"

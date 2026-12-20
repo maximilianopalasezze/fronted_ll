@@ -12,7 +12,8 @@
     "test:unit": "jest --runInBand",
     "test:e2e": "npm run build && node scripts/e2e.mjs",
     "test:e2e:coverage": "vite build --mode cobertura --outDir dist-coverage && node scripts/e2e.mjs --coverage",
-    "check": "npm run lint && npm test && npm run test:e2e && npm run test:e2e:coverage"
+    "check": "npm run lint && npm test && npm run test:e2e && npm run test:e2e:coverage",
+    "build:html": "node scripts/html.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
